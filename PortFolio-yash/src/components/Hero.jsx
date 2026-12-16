@@ -1,85 +1,124 @@
-import React from 'react';
-import { Button } from "./ui/button";
-import { Badge } from "./ui/badge";
-import { ArrowRight, Sparkles } from "lucide-react";
-import CodingAvatar from "./CodingAvatar";
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowDown, ArrowRight, ArrowUpRight, Github, Linkedin } from 'lucide-react';
+import './Hero.css';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const portraitPath = '/Navbar.png';
 
 const Hero = () => {
+  const heroRef = useRef(null);
+  const backgroundRef = useRef(null);
+  const [portraitFailed, setPortraitFailed] = useState(false);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const background = backgroundRef.current;
+    if (!hero || !background || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const context = gsap.context(() => {
+      const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      entrance
+        .fromTo('.hero-kicker', { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55 })
+        .fromTo('.hero-title-line', { yPercent: 110, autoAlpha: 0 }, {
+          yPercent: 0,
+          autoAlpha: 1,
+          duration: 0.8,
+          stagger: 0.12,
+        }, '-=0.2')
+        .fromTo('.hero-role, .hero-description, .hero-availability, .hero-actions, .hero-footer', {
+          y: 16,
+          autoAlpha: 0,
+        }, {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.55,
+          stagger: 0.09,
+        }, '-=0.3');
+
+      gsap.fromTo(background, { autoAlpha: 0, scale: 1.025 }, {
+        autoAlpha: 1,
+        scale: 1,
+        duration: 1.1,
+        ease: 'power2.out',
+      });
+
+    }, hero);
+
+    return () => context.revert();
+  }, []);
+
   return (
-    <section id="hero" className="relative min-h-screen w-full flex items-center justify-center pt-20 overflow-hidden">
-      {/* Dynamic Background Gradients */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px] -z-10 animate-pulse" />
-      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-emerald-600/10 rounded-full blur-[120px] -z-10" />
+    <section id="hero" className="editorial-hero" aria-labelledby="hero-title" ref={heroRef}>
+      <div className="hero-image-layer" aria-hidden="true">
+        {!portraitFailed && (
+          <img
+            className="hero-image"
+            src={portraitPath}
+            alt=""
+            width="1280"
+            height="800"
+            fetchPriority="high"
+            decoding="async"
+            ref={backgroundRef}
+            onError={() => setPortraitFailed(true)}
+          />
+        )}
+        <div className="hero-image-shade" />
+      </div>
 
-      <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
-        {/* Left Content: Text & CTA */}
-        <div className="space-y-8 text-left">
-          <div className="space-y-4">
-            <Badge variant="outline" className="px-4 py-1 border-primary/30 bg-primary/5 text-primary gap-2 rounded-full animate-in fade-in slide-in-from-left-4 duration-1000">
-              <Sparkles className="w-3 h-3" /> Oracle Certified Gen-AI Professional
-            </Badge>
-            
-            <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-tight">
-              full-stack <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
-                AI development.
-              </span>
-            </h1>
-            
-            <p className="portfolio-hero-copy text-lg md:text-xl text-slate-400 max-w-lg leading-relaxed">
-              I'm <strong className="font-medium">Yash Sahane</strong>, an E&TC Engineer
-              bridging the gap between hardware intuition and full-stack AI development. 
-              Currently  <span className="text-blue-400">Open to Work</span>.
-            </p>
+      <div className="hero-container">
+        <div className="hero-copy">
+          <p className="hero-kicker">Full Stack Developer <span>·</span> India</p>
+
+          <h1 className="hero-heading" id="hero-title">
+            <span className="hero-title-mask"><span className="hero-title-line">Building digital</span></span>
+            <span className="hero-title-mask"><span className="hero-title-line">experiences through</span></span>
+            <span className="hero-title-mask hero-title-accent"><span className="hero-title-line">code &amp; creativity.</span></span>
+          </h1>
+
+          <p className="hero-role">Yash Sahane <span>/</span> Full Stack Developer</p>
+          <p className="hero-description">
+            I'm Yash Sahane, an Electronics and Telecommunication Engineering graduate passionate about building modern web applications and exploring AI-powered products.
+          </p>
+
+          <p className="hero-availability">
+            <span className="hero-status-dot" aria-hidden="true" />
+            Available for Full Stack Developer opportunities.
+          </p>
+
+          <div className="hero-actions">
+            <a className="hero-button hero-button-primary" href="#projects">
+              Explore My Work <ArrowRight aria-hidden="true" />
+            </a>
+            <a className="hero-button hero-button-secondary" href="#contact">
+              Let's Connect <ArrowUpRight aria-hidden="true" />
+            </a>
           </div>
 
-          <div className="flex flex-wrap gap-4">
-            <Button size="lg" className="portfolio-button-primary rounded-full px-8 gap-2 group" asChild>
-              <a href="#projects">
-                Explore Work <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          <div className="hero-footer">
+            <div className="hero-social-links" aria-label="Social profiles">
+              <a href="https://github.com/yashsahane-eng" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <Github aria-hidden="true" />
               </a>
-            </Button>
-            <Button variant="outline" size="lg" className="portfolio-button-secondary rounded-full px-8" asChild>
-              <a href="#contact">Let's Talk</a>
-            </Button>
-          </div>
-        </div>
-
-        {/* Right Content: Stats/Info Cards & Avatar */}
-        <div className="relative hidden lg:block">
-          {/* Coding Avatar floats in negative space above the cards */}
-          <div className="portfolio-avatar-stage absolute -top-44 -right-4 z-0 hover:scale-105 transition-transform duration-500 origin-bottom">
-            <CodingAvatar />
-          </div>
-          
-          <div className="grid grid-cols-2 gap-4 mt-28 relative z-10">
-            <div className="space-y-4 pt-12">
-              <div className="portfolio-stat-card p-6 rounded-2xl">
-                <h3 className="text-3xl font-bold text-blue-400">100+</h3>
-                <p className="text-sm text-slate-500 uppercase tracking-widest font-semibold">DSA Problems</p>
-              </div>
-              <div className="portfolio-stat-card p-6 rounded-2xl">
-                <h3 className="text-3xl font-bold text-emerald-400">Bachelor of Engineering</h3>
-                <p className="text-sm text-slate-500 uppercase tracking-widest font-semibold">At Smt.Kashibai Navale College Of Engineering (2026)</p>
-              </div>
+              <a href="https://www.linkedin.com/in/yash-sahane-5a6340219" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <Linkedin aria-hidden="true" />
+              </a>
             </div>
-            <div className="space-y-4">
-              <div className="portfolio-stat-card p-6 rounded-2xl">
-                <h3 className="text-3xl font-bold text-white">MERN</h3>
-                <p className="text-sm text-slate-500 uppercase tracking-widest font-semibold">Specialization</p>
-              </div>
-              <div className="portfolio-stat-card p-6 rounded-2xl">
-                <div className="flex gap-1 mb-2">
-                  <div className="w-2 h-2 rounded-full bg-blue-400 animate-bounce" />
-                  <div className="w-2 h-2 rounded-full bg-blue-400 animate-bounce [animation-delay:0.2s]" />
-                  <div className="w-2 h-2 rounded-full bg-blue-400 animate-bounce [animation-delay:0.4s]" />
-                </div>
-                <p className="text-xs text-slate-400 font-mono">Exploring: GEN AI And NEXT.JS</p>
-              </div>
-            </div>
+            <a className="hero-scroll-link" href="#about">
+              Scroll to explore <ArrowDown aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
+
+      {portraitFailed && (
+        <div className="hero-image-fallback" aria-hidden="true">
+          <span>Yash Sahane</span>
+        </div>
+      )}
     </section>
   );
 };

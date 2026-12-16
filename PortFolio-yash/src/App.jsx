@@ -1,24 +1,25 @@
 import React from 'react';
-import AnimatedBackground from './components/AnimatedBackground';
-import StarCursor from './components/StarCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import About from './components/About';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
 import Skills from './components/Skills';
-import Contact from './components/Contact';
+import Contact, { ContactFooter } from './components/Contact';
 import ScrollReveal from './components/ScrollReveal';
+import useLenis from './hooks/useLenis';
 import './index.css';
 
 function App() {
+  useLenis();
+
   return (
     <div className="portfolio-shell min-h-screen text-white relative">
-      <AnimatedBackground />
-      <StarCursor />
       <Navbar />
       
       <main className="relative z-10">
         <Hero />
+        <About />
         
         <ScrollReveal direction="up" delay={100}>
           <Experience />
@@ -37,9 +38,7 @@ function App() {
         </ScrollReveal>
       </main>
 
-      <footer className="portfolio-footer py-10 text-center border-t relative z-10">
-        <p>© 2026 Yash Sahane  • Pune, India </p>
-      </footer>
+      <ContactFooter />
     </div>
   );
 }

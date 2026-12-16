@@ -10,6 +10,29 @@ export const resumeData = {
   }
 };
 
+export const experienceHistory = [
+  {
+    role: "Web Application Developer Intern",
+    company: "Cordon Technologies Pvt. Ltd.",
+    duration: "February 2025 – June 2025",
+    details: [
+      "Built a full-stack digital garage management system for a car service station client, eliminating paper-based processes.",
+      "Developed responsive web and mobile interfaces using React.js and React Native with a strong focus on UI/UX design.",
+      "Implemented backend functionality using Node.js and Firebase for real-time synchronization and push notifications."
+    ]
+  },
+  {
+    role: "UI/UX Intern",
+    company: "CampusWing",
+    duration: "September 2024 – December 2024",
+    details: [
+      "Designed intuitive user experiences for mobile applications using wireframes and high-fidelity Figma prototypes.",
+      "Maintained and updated design systems and style guides for consistency across platforms.",
+      "Conducted user research and usability testing to inform design decisions and improve workflows."
+    ]
+  }
+];
+
 // Also ensure these are exported for the other components
 export const projects = [
   {

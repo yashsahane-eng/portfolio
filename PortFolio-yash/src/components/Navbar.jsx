@@ -1,71 +1,104 @@
-import React from 'react';
-// Changed from @/ to relative paths to fix your import error
-import { 
-  NavigationMenu, 
-  NavigationMenuItem, 
-  NavigationMenuList, 
-  navigationMenuTriggerStyle 
-} from "./ui/navigation-menu";
-import { Button } from "./ui/button";
-import { cn } from "../lib/utils";
+import React, { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import './Navbar.css';
+
+const navItems = [
+  { name: 'About', href: '#about', id: 'about' },
+  { name: 'Experience', href: '#experience', id: 'experience' },
+  { name: 'Projects', href: '#projects', id: 'projects' },
+  { name: 'Tech Stack', href: '#skills', id: 'skills' },
+];
+
+const resumePath = '/Resume May - Yash Sahane.pdf';
 
 const Navbar = () => {
-  const navItems = [
-    { name: 'About', href: '#hero' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Tech Stack', href: '#skills' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+
+    const sections = navItems
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      const visibleSections = entries.filter((entry) => entry.isIntersecting);
+      if (visibleSections.length > 0) {
+        const currentSection = visibleSections.sort(
+          (first, second) => first.boundingClientRect.top - second.boundingClientRect.top,
+        )[0];
+        setActiveSection(currentSection.target.id);
+      }
+    }, { rootMargin: '-28% 0px -62% 0px', threshold: 0 });
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => {
+      window.removeEventListener('scroll', updateScrollState);
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [isMenuOpen]);
+
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <nav aria-label="Main navigation" className="portfolio-navbar fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl">
-      <div className="portfolio-nav-shell border rounded-full px-4 py-2 flex justify-between items-center">
-        
-        {/* Branding */}
-        <div className="flex items-center gap-2 pl-2">
-  <div className="portfolio-brand-mark h-9 w-9 border rounded-lg flex items-center justify-center font-black text-sm">
-    YS
-  </div>
-  <span className="font-bold tracking-tight hidden sm:block text-white">Yash Sahane</span>
-</div>
+    <nav
+      className={`site-navbar${isScrolled ? ' is-scrolled' : ''}${isMenuOpen ? ' is-open' : ''}`}
+      aria-label="Main navigation"
+    >
+      <div className="site-nav-shell">
+        <a className="site-brand" href="#hero" aria-label="Yash Sahane, home" onClick={closeMenu}>
+          <span className="site-brand-mark">YS.</span>
+          <span className="site-brand-name">Yash Sahane</span>
+        </a>
 
-        {/* Navigation Items */}
-        <NavigationMenu className="portfolio-nav-links">
-          <NavigationMenuList className="gap-1">
-            {navItems.map((item) => (
-              <NavigationMenuItem key={item.name}>
-                {/* Link to IDs like #experience or #projects */}
-                <a 
-                  href={item.href} 
-                  className={cn(
-                    navigationMenuTriggerStyle(), 
-                    "portfolio-nav-link bg-transparent rounded-full"
-                  )}
-                >
-                  {item.name}
-                </a>
-              </NavigationMenuItem>
-            ))}
-          </NavigationMenuList>
-        </NavigationMenu>
-
-        {/* View CV Button - No Download, Opens in New Tab */}
-        <div className="flex items-center gap-2">
-          <a 
-            href="/Resume May - Yash Sahane.pdf" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="block"
-          >
-            <Button 
-              variant="outline" 
-              size="sm" 
-              className="portfolio-cv-button rounded-full px-6 font-medium"
+        <div className="site-nav-links" id="primary-navigation">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              className="site-nav-link"
+              aria-current={activeSection === item.id ? 'location' : undefined}
+              onClick={closeMenu}
             >
-              View CV
-            </Button>
+              {item.name}
+            </a>
+          ))}
+          <a className="site-nav-resume site-nav-mobile-resume" href={resumePath} target="_blank" rel="noopener noreferrer">
+            View CV <ArrowUpRight aria-hidden="true" />
           </a>
+        </div>
+
+        <div className="site-nav-actions">
+          <a className="site-contact-link" href="#contact" onClick={closeMenu}>
+            Contact <ArrowUpRight aria-hidden="true" />
+          </a>
+          <a className="site-nav-resume site-nav-desktop-resume" href={resumePath} target="_blank" rel="noopener noreferrer">
+            View CV <ArrowUpRight aria-hidden="true" />
+          </a>
+          <button
+            className="site-menu-toggle"
+            type="button"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setIsMenuOpen((open) => !open)}
+          >
+            {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
         </div>
       </div>
     </nav>

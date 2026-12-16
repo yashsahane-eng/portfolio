@@ -1,120 +1,278 @@
-import React from 'react';
-import { Card, CardHeader, CardTitle, CardContent } from "./ui/card";
-import { Badge } from "./ui/badge";
-import { cn } from "../lib/utils";
-import { 
-  Code2, 
-  Layers, 
-  Cloud, 
-  Cpu, 
-  Terminal, 
-  Workflow 
-} from "lucide-react";
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import {
+  Award,
+  Cloud,
+  Code2,
+  Database,
+  PanelsTopLeft,
+  Sparkles,
+  Terminal,
+} from 'lucide-react';
+import './Skills.css';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const skillGroups = [
+  {
+    number: '01',
+    category: 'Full Stack Development',
+    subtitle: 'Building for the web.',
+    icon: Code2,
+    variant: 'featured',
+    skills: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'TypeScript', 'Firebase'],
+  },
+  {
+    number: '02',
+    category: 'Programming Languages',
+    subtitle: 'The syntax behind each idea.',
+    icon: Terminal,
+    variant: 'languages',
+    skills: ['JavaScript', 'Python', 'C++', 'SQL', 'HTML', 'CSS'],
+  },
+  {
+    number: '03',
+    category: 'Frontend Development',
+    subtitle: 'Interfaces across screens.',
+    icon: PanelsTopLeft,
+    variant: 'frontend',
+    skills: ['React.js', 'React Native', 'TypeScript', 'Tailwind CSS', 'Vite'],
+  },
+  {
+    number: '04',
+    category: 'Backend & Databases',
+    subtitle: 'Services, data and live connections.',
+    icon: Database,
+    variant: 'backend',
+    skills: ['Node.js', 'Express.js', 'MongoDB', 'Firebase', 'Socket.IO'],
+  },
+  {
+    number: '05',
+    category: 'Cloud & DevOps',
+    subtitle: 'Tools for building and shipping.',
+    icon: Cloud,
+    variant: 'cloud',
+    skills: ['AWS (EC2/S3)', 'Docker', 'Git', 'GitHub', 'Vercel'],
+  },
+  {
+    number: '06',
+    category: 'AI & Generative AI',
+    subtitle: 'Generative tools and prompt work.',
+    icon: Sparkles,
+    variant: 'ai',
+    skills: ['Google Gemini API', 'Generative AI', 'Prompt Optimization'],
+  },
+];
+
+const credentials = [
+  {
+    number: '01',
+    title: 'Oracle Cloud Generative AI Professional',
+    sourceNote: 'Resume wording: “Oracle Gen-AI Professional.” Confirm the official title.',
+  },
+  {
+    number: '02',
+    title: 'AWS Cloud Practitioner Essentials',
+    sourceNote: 'Resume wording: “AWS Cloud Practitioner.” Confirm the official title.',
+  },
+  {
+    number: '03',
+    title: 'Generative AI Professional (Certified)',
+  },
+];
 
 const Skills = () => {
-  const skillGroups = [
-    {
-      category: "Specialized Certifications",
-      icon: <Cpu className="w-5 h-5 text-blue-400" />,
-      skills: [
-        "Oracle Cloud Generative AI Professional", 
-        "AWS Cloud Practitioner Essentials",
-        "Generative AI Professional (Certified)"
-      ],
-      highlight: true,
-      description: "Validated expertise in Large Language Models and Cloud Architecture."
-    },
-    {
-      category: "Languages",
-      icon: <Terminal className="w-5 h-5 text-slate-400" />,
-      skills: ["JavaScript", "Python", "C++", "SQL", "HTML", "CSS"],
-      className: "md:col-span-1"
-    },
-    {
-      category: "Frameworks",
-      icon: <Layers className="w-5 h-5 text-slate-400" />,
-      skills: ["React.js", "Node.js", "Express.js", "Tailwind CSS", "React Native"],
-      className: "md:col-span-1"
-    },
-    {
-      category: "Cloud & DevOps",
-      icon: <Cloud className="w-5 h-5 text-slate-400" />,
-      skills: ["AWS (EC2/S3)", "Docker", "Firebase", "MongoDB", "Git"],
-      className: "md:col-span-2 lg:col-span-1"
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return undefined;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const context = gsap.context(() => {
+      if (reducedMotion.matches) return;
+
+      const intro = gsap.timeline({
+        scrollTrigger: { trigger: '.skills-intro', start: 'top 84%', once: true },
+      });
+      intro
+        .fromTo('.skills-eyebrow', { y: 10, autoAlpha: 0 }, {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.55,
+          ease: 'power2.out',
+        })
+        .fromTo('.skills-heading-word', { yPercent: 105, autoAlpha: 0 }, {
+          yPercent: 0,
+          autoAlpha: 1,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+        }, 0.08)
+        .fromTo('.skills-description', { y: 12, autoAlpha: 0 }, {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.55,
+          ease: 'power2.out',
+        }, 0.2);
+
+      section.querySelectorAll('.skill-card').forEach((card) => {
+        const reveal = gsap.timeline({
+          scrollTrigger: { trigger: card, start: 'top 88%', once: true },
+        });
+        reveal
+          .fromTo(card, { y: 24, autoAlpha: 0 }, {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.65,
+            ease: 'power2.out',
+          })
+          .fromTo(card.querySelectorAll('.skill-chip'), { y: 8, autoAlpha: 0 }, {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.38,
+            stagger: 0.045,
+            ease: 'power2.out',
+          }, 0.16);
+      });
+
+      section.querySelectorAll('.credential-panel').forEach((panel) => {
+        gsap.fromTo(panel, { x: -14, autoAlpha: 0 }, {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: panel, start: 'top 90%', once: true },
+        });
+      });
+    }, section);
+
+    const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const cards = [...section.querySelectorAll('.skill-card')];
+    const pointerHandlers = [];
+
+    if (canTilt && !reducedMotion.matches) {
+      cards.forEach((card) => {
+        const handlePointerMove = (event) => {
+          if (reducedMotion.matches || event.pointerType !== 'mouse') return;
+
+          const bounds = card.getBoundingClientRect();
+          const positionX = (event.clientX - bounds.left) / bounds.width;
+          const positionY = (event.clientY - bounds.top) / bounds.height;
+          const tiltX = (0.5 - positionY) * 2.4;
+          const tiltY = (positionX - 0.5) * 2.8;
+
+          card.style.setProperty('--pointer-x', `${positionX * 100}%`);
+          card.style.setProperty('--pointer-y', `${positionY * 100}%`);
+          card.style.setProperty('--tilt-x', `${tiltX}deg`);
+          card.style.setProperty('--tilt-y', `${tiltY}deg`);
+        };
+
+        const handlePointerLeave = () => {
+          card.style.setProperty('--tilt-x', '0deg');
+          card.style.setProperty('--tilt-y', '0deg');
+          card.style.setProperty('--pointer-x', '50%');
+          card.style.setProperty('--pointer-y', '50%');
+        };
+
+        card.addEventListener('pointermove', handlePointerMove);
+        card.addEventListener('pointerleave', handlePointerLeave);
+        pointerHandlers.push({ card, handlePointerMove, handlePointerLeave });
+      });
     }
-  ];
+
+    const handleMotionChange = () => {
+      if (reducedMotion.matches) {
+        context.revert();
+        pointerHandlers.forEach(({ handlePointerLeave }) => handlePointerLeave());
+      }
+    };
+    reducedMotion.addEventListener('change', handleMotionChange);
+
+    return () => {
+      reducedMotion.removeEventListener('change', handleMotionChange);
+      pointerHandlers.forEach(({ card, handlePointerMove, handlePointerLeave }) => {
+        card.removeEventListener('pointermove', handlePointerMove);
+        card.removeEventListener('pointerleave', handlePointerLeave);
+      });
+      context.revert();
+    };
+  }, []);
 
   return (
-    <section id="skills" className="portfolio-section py-32 px-6 bg-[#020617] relative overflow-hidden">
-      {/* Subtle background accent */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[300px] bg-blue-500/5 rounded-full blur-[120px] -z-10" />
+    <>
+      <section
+        id="skills"
+        className="portfolio-section skills-section"
+        aria-labelledby="skills-title"
+        ref={sectionRef}
+      >
+        <div className="skills-container">
+          <header className="skills-intro">
+            <p className="skills-eyebrow">MY TOOLKIT <span>/</span> TECHNICAL EXPERTISE</p>
+            <h2 className="skills-heading" id="skills-title">
+              <span className="skills-heading-mask"><span className="skills-heading-word">Technical</span></span>{' '}
+              <span className="skills-heading-mask"><span className="skills-heading-word">Arsenal<span className="skills-heading-period">.</span></span></span>
+            </h2>
+            <p className="skills-description">
+              The tools and technologies I use to turn ideas into digital products.
+            </p>
+          </header>
 
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col items-center mb-20 text-center space-y-4">
-          <Badge variant="outline" className="border-blue-500/30 text-blue-400 bg-blue-500/5 px-4 py-1">
-            Technical Stack
-          </Badge>
-          <h2 className="text-4xl md:text-6xl font-black tracking-tighter text-white">
-            Technical Toolbox
-          </h2>
-          <p className="text-slate-400 max-w-2xl text-lg leading-relaxed">
-            Bridging <span className="text-blue-400 italic">Electronics Engineering</span> hardware intuition with 
-            <span className="text-white font-medium"> Full-Stack AI excellence</span>.
-          </p>
-        </div>
+          <div className="skills-grid">
+            {skillGroups.map((group) => {
+              const Icon = group.icon;
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {skillGroups.map((group, index) => (
-            <Card 
-              key={index} 
-              className={cn(
-                "bg-slate-900/40 border-white/5 backdrop-blur-xl transition-all duration-500 hover:border-blue-500/30 group overflow-hidden relative",
-                group.highlight ? "md:col-span-2 lg:col-span-2 bg-blue-500/5 border-blue-500/20" : group.className
-              )}
-            >
-              {/* Internal glow on hover */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-blue-600/10 to-emerald-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
-              
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="p-2 bg-slate-800/50 rounded-lg border border-white/5 group-hover:border-blue-500/50 transition-colors">
-                    {group.icon}
+              return (
+                <article
+                  className={`skill-card skill-card--${group.variant}`}
+                  key={group.number}
+                  aria-labelledby={`skill-category-${group.number}`}
+                >
+                  <div className="skill-card-light" aria-hidden="true" />
+                  <div className="skill-card-topline">
+                    <span className="skill-card-number">{group.number} <span>/ 06</span></span>
+                    <span className="skill-card-icon" aria-hidden="true"><Icon /></span>
                   </div>
-                  {group.highlight && (
-                    <Badge className="bg-blue-500 text-white hover:bg-blue-600 border-none px-3">
-                      Expertise
-                    </Badge>
-                  )}
-                </div>
-                <CardTitle className="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
-                  {group.category}
-                </CardTitle>
-                {group.description && (
-                  <p className="text-sm text-slate-500 mt-1">{group.description}</p>
-                )}
-              </CardHeader>
-
-              <CardContent className="flex flex-wrap gap-2 pt-2">
-                {group.skills.map((skill) => (
-                  <Badge 
-                    key={skill} 
-                    variant="secondary"
-                    className={cn(
-                      "px-3 py-1.5 text-xs font-mono transition-all duration-300",
-                      group.highlight 
-                        ? "bg-blue-500/10 text-blue-300 border-blue-500/20 hover:bg-blue-500 hover:text-white" 
-                        : "bg-slate-800/50 text-slate-400 border-white/5 hover:border-slate-500 hover:text-white"
-                    )}
-                  >
-                    {skill}
-                  </Badge>
-                ))}
-              </CardContent>
-            </Card>
-          ))}
+                  <div className="skill-card-copy">
+                    <h3 className="skill-card-title" id={`skill-category-${group.number}`}>{group.category}</h3>
+                    <p className="skill-card-subtitle">{group.subtitle}</p>
+                  </div>
+                  <ul className="skill-chip-list" aria-label={`${group.category} technologies`}>
+                    {group.skills.map((skill) => (
+                      <li className="skill-chip" key={skill}>{skill}</li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="credentials-section" aria-labelledby="credentials-title">
+        <div className="credentials-container">
+          <header className="credentials-heading-wrap">
+            <p className="credentials-eyebrow"><Award aria-hidden="true" /> CREDENTIALS</p>
+            <h2 className="credentials-heading" id="credentials-title">Certifications &amp; Credentials.</h2>
+          </header>
+
+          <ol className="credentials-list">
+            {credentials.map((credential) => (
+              <li className="credential-panel" key={credential.number}>
+                <span className="credential-number">{credential.number}</span>
+                <div className="credential-copy">
+                  <h3>{credential.title}</h3>
+                  {credential.sourceNote && <p>{credential.sourceNote}</p>}
+                </div>
+                <span className="credential-mark" aria-hidden="true"><Award /></span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    </>
   );
 };
 
