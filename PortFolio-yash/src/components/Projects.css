@@ -150,12 +150,13 @@
   scroll-snap-stop: always;
 }
 
-.project-panel:nth-child(1) { --project-accent: #b7a0ff; }
-.project-panel:nth-child(2) { --project-accent: #a7d2c4; }
-.project-panel:nth-child(3) { --project-accent: #d3bd91; }
-.project-panel:nth-child(4) { --project-accent: #c4a9f5; }
-.project-panel:nth-child(5) { --project-accent: #9dc8d0; }
-.project-panel:nth-child(6) { --project-accent: #d2a8ca; }
+.project-panel:nth-child(1) { --project-accent: #e99a45; }
+.project-panel:nth-child(2) { --project-accent: #b7a0ff; }
+.project-panel:nth-child(3) { --project-accent: #a7d2c4; }
+.project-panel:nth-child(4) { --project-accent: #d3bd91; }
+.project-panel:nth-child(5) { --project-accent: #c4a9f5; }
+.project-panel:nth-child(6) { --project-accent: #9dc8d0; }
+.project-panel:nth-child(7) { --project-accent: #d2a8ca; }
 
 .project-panel-inner {
   display: grid;
@@ -164,6 +165,10 @@
   align-items: center;
   gap: 3.5rem;
   padding: 0.25rem 0.1rem 0.8rem;
+}
+
+.project-panel:nth-child(1) .project-panel-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
 }
 
 .project-panel--reverse .project-copy {
@@ -218,6 +223,14 @@
   color: var(--text-secondary);
   font-size: 0.95rem;
   line-height: 1.72;
+}
+
+.project-contribution {
+  max-width: 31rem;
+  margin-top: 1.15rem;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.55;
 }
 
 .project-tech-list {
@@ -424,6 +437,13 @@
   transform: rotate(45deg) scale(0.74, 1.15);
 }
 
+.project-preview-art--naik-foods {
+  background:
+    linear-gradient(135deg, rgba(255, 191, 117, 0.035), transparent 56%),
+    radial-gradient(ellipse at 82% 25%, rgba(233, 154, 69, 0.12), transparent 55%),
+    #100d0a;
+}
+
 @media (max-width: 1000px) {
   .projects-section {
     padding-right: 1.25rem;
@@ -526,6 +546,7 @@
     font-size: 0.9rem;
     line-height: 1.68;
   }
+
 
   .project-tech-list {
     gap: 0.35rem 0.65rem;

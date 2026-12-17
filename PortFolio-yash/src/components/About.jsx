@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const headingWords = 'Beyond the Code. Building Things That Matter.'.split(' ');
 const technologies = ['React', 'Node.js', 'JavaScript', 'MongoDB', 'Python', 'Generative AI'];
 const highlights = [
-  { value: 6, suffix: '+', label: 'Projects' },
+  { value: 7, suffix: '+', label: 'Projects' },
   { value: 2, suffix: '', label: 'Internships' },
   { value: 100, suffix: '+', label: 'DSA Problems' },
 ];

@@ -5,6 +5,26 @@ import './Projects.css';
 
 const projects = [
   {
+    title: 'Naik Foods',
+    category: 'FREELANCE CLIENT PROJECT',
+    description: 'A digital storefront celebrating the authentic taste and heritage of Kolhapur, independently designed, developed and deployed for a client.',
+    tech: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4', 'Fuse.js'],
+    liveDemo: 'https://naikfood-prototype.netlify.app/',
+    github: 'https://github.com/yashsahane-eng/Naik-Foods',
+    visual: 'naik-foods',
+    featured: true,
+    contribution: 'Independently handled UI/UX design, frontend development, application functionality and deployment.',
+    preview: {
+      topLeft: 'CONCEPTUAL PREVIEW',
+      topRight: 'CLIENT PROJECT',
+      category: 'FREELANCE E-COMMERCE DEVELOPMENT',
+      title: 'Naik Foods',
+      tech: 'React / TypeScript / Vite',
+      bottomLeft: '#FREELANCE WORK',
+      bottomRight: '01 / 2026',
+    },
+  },
+  {
     title: 'Prompter',
     category: 'AI Prompt Optimization Extension',
     description: 'A Chrome/Brave extension that transforms rough prompts into structured development-ready prompts inside ChatGPT, including prompt scoring, rewriting, inline UI injection and AI-assisted prompt enhancement.',
@@ -17,6 +37,7 @@ const projects = [
     category: 'Healthcare Management',
     description: 'A Hospital Management System enabling doctors to manage patients, appointments, and prescriptions through a secure digital platform.',
     tech: ['React', 'TypeScript', 'Tailwind', 'Recharts'],
+    liveDemo: 'https://purushottamnardewad.com/wellnest/login',
     github: 'https://github.com/Purushottamnardewad/WellNest',
     visual: 'wellnest',
   },
@@ -261,7 +282,7 @@ const Projects = () => {
           <div className="projects-track">
             {projects.map((project, index) => {
               const number = String(index + 1).padStart(2, '0');
-              const reverse = index % 2 === 1;
+              const reverse = project.featured ? true : index % 2 === 1;
 
               return (
                 <article
@@ -275,7 +296,7 @@ const Projects = () => {
                 >
                   <div className="project-panel-inner">
                     <div className="project-copy">
-                      <p className="project-number">{number}<span> / 06</span></p>
+                      <p className="project-number">{number}<span> / {String(projects.length).padStart(2, '0')}</span></p>
                       <p className="project-category">{project.category}</p>
                       <h3 className="project-title" id={`project-title-${number}`}>{project.title}</h3>
                       <p className="project-description">{project.description}</p>
@@ -286,10 +307,14 @@ const Projects = () => {
                         ))}
                       </ul>
 
+                      {project.contribution && (
+                        <p className="project-contribution">{project.contribution}</p>
+                      )}
+
                       <div className="project-links">
                         {project.liveDemo && (
-                          <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" aria-label={`Live demo for ${project.title}`}>
-                            Live Demo <ArrowUpRight aria-hidden="true" />
+                          <a href={project.liveDemo} target="_blank" rel="noopener noreferrer" aria-label={project.featured ? `Live Website for ${project.title}` : `Live demo for ${project.title}`}>
+                            {project.featured ? 'Live Website' : 'Live Demo'} <ArrowUpRight aria-hidden="true" />
                           </a>
                         )}
                         {project.github && (
@@ -307,18 +332,18 @@ const Projects = () => {
                     >
                       <div className={`project-preview-art project-preview-art--${project.visual}`}>
                         <div className="project-preview-topline">
-                          <span>CONCEPTUAL PREVIEW</span>
-                          <span>NOT A SCREENSHOT</span>
+                          <span>{project.preview?.topLeft || 'CONCEPTUAL PREVIEW'}</span>
+                          <span>{project.preview?.topRight || 'NOT A SCREENSHOT'}</span>
                         </div>
                         <div className="project-preview-scene">
-                          <span className="project-preview-category">{project.category}</span>
-                          <span className="project-preview-name">{project.title}</span>
-                          <span className="project-preview-tech">{project.tech.slice(0, 3).join(' / ')}</span>
-                          <span className="project-preview-index">{number}</span>
+                          <span className="project-preview-category">{project.preview?.category || project.category}</span>
+                          <span className="project-preview-name">{project.preview?.title || project.title}</span>
+                          <span className="project-preview-tech">{project.preview?.tech || project.tech.slice(0, 3).join(' / ')}</span>
+                          {!project.preview && <span className="project-preview-index">{number}</span>}
                         </div>
                         <div className="project-preview-bottomline">
-                          <span>SELECTED WORK</span>
-                          <span>2024—2026</span>
+                          <span>{project.preview?.bottomLeft || 'SELECTED WORK'}</span>
+                          <span>{project.preview?.bottomRight || '2024—2026'}</span>
                         </div>
                       </div>
                     </div>
